@@ -1,16 +1,20 @@
-# D-1 Intelligence — protótipo 0.3
+# D-1 Intelligence — versão 0.4
 
-Mesa de trabalho para reunião diária de manutenção. Aplicação estática, sem backend e sem dependência de bibliotecas externas.
+Mesa de trabalho para reunião diária de manutenção. Aplicação estática, sem backend, com Tabler UI e uma seleção de Tabler Icons hospedados localmente.
 
 ## Uso
 
 1. Importe **Ocorrências CSV** do BI de disponibilidade (MS4M), e **IW38 XLSX** do SAP. O CSV da IW38 também é aceito.
 2. Selecione a data inicial. A janela tem 24 horas, de 17h30 até 17h30 do dia seguinte. Ocorrências que começaram antes e interceptam a janela aparecem no primeiro grupo.
-3. A importação das duas bases associa automaticamente as ordens por TAG, intervalo de datas e similaridade técnica. Use **Auditar seleção** para aceitar os vínculos da ocorrência atual, **Auditar em lote** para revisar várias de uma vez (com seleção por alta confiança) ou **Vincular OS** para corrigir e salvar. **Associar automaticamente** recalcula os vínculos não auditados e adiciona novas ordens plausíveis. Associações auditadas e rejeições são preservadas.
-4. Use **Tratativa / relatório** para registrar o estado real da parada, falha identificada, ação, eventual OS principal e rascunho de relatório por ordem. O SAP continua sendo a fonte oficial: criar notas e ordens, lançar relatórios e alterar status é feito no SAP. Reimporte a IW38 após atualizações.
-5. O de-para padrão incorporado ao código é aplicado automaticamente. Use **De-para ativos** apenas para ajustar exceções ou ativos sem equivalência. As associações de OS continuam sujeitas à validação de escopo.
+3. A importação das duas bases associa automaticamente as ordens por TAG, intervalo de datas e similaridade técnica. Use **Auditar** para aceitar os vínculos da ocorrência atual, **Auditar lote** para revisar várias de uma vez (com seleção por alta confiança) ou **Vincular OS** para corrigir e salvar. **Autoassociar** recalcula os vínculos não auditados e adiciona novas ordens plausíveis. Associações auditadas e rejeições são preservadas.
+4. Use **Tratativa** para registrar o estado real da parada, falha identificada, ação, eventual OS principal e rascunho de relatório por ordem. O SAP continua sendo a fonte oficial: criar notas e ordens, lançar relatórios e alterar status é feito no SAP. Reimporte a IW38 após atualizações.
+5. O de-para padrão incorporado ao código é aplicado automaticamente. Use **De-para** apenas para ajustar exceções ou ativos sem equivalência. As associações de OS continuam sujeitas à validação de escopo.
 6. Use **OS sem vínculo** para revisar as ordens importadas sem associação; nem toda ordem exige parada de máquina.
 7. Antes de fechar/recarregar a aba, salve a sessão JSON. Ela preserva vínculos, auditorias, rejeições, mapa de TAGs, estado de parada e relatórios locais (não as bases importadas). Em outra reunião, restaure a sessão e importe as bases atuais. O CSV de tratativas pode ser exportado para registro da reunião.
+
+## Interface 0.4
+
+A barra superior concentra arquivos, sessão, tema claro/escuro, densidade confortável/compacta e modo apresentação (tipografia maior e tela cheia quando permitida). Os contadores do farol filtram a janela; o indicador de progresso mede ocorrências auditadas, separadamente do status SAP. O layout mantém a linha do tempo e as duas colunas com alturas sincronizadas. Tabler UI 1.4.0 (CSS) e Tabler Icons 3.34.1 (subconjunto SVG) são distribuídos com o aplicativo, sob MIT. Nenhuma requisição a CDN é necessária durante a reunião.
 
 ## Associação automática
 
@@ -27,9 +31,9 @@ O maior horário de fim no CSV é tratado como possível corte da extração. É
 
 ## Privacidade e publicação
 
-O repositório e o Pages não recebem as bases de paradas e ordens, relatórios, exceções do de-para ou vínculos reais. A leitura CSV/XLSX e o cruzamento ocorrem no navegador; não há transmissão de arquivos, scripts externos nem armazenamento automático. Os arquivos de sessão/CSV exportados contêm informações operacionais e precisam ser guardados em local corporativo autorizado.
+O repositório e o Pages não recebem as bases de paradas e ordens, relatórios, exceções do de-para ou vínculos reais. A leitura CSV/XLSX e o cruzamento ocorrem no navegador; não há transmissão de arquivos, scripts externos nem armazenamento automático de dados operacionais. Tema e densidade são preferências locais não operacionais. Os arquivos de sessão/CSV exportados contêm informações operacionais e precisam ser guardados em local corporativo autorizado.
 
-O workflow publica apenas index.html. GitHub Pages deve estar configurado em Settings → Pages → Source: GitHub Actions.
+O workflow publica apenas index.html e os arquivos da pasta assets (CSS e licenças; logotipo embutido no HTML). GitHub Pages deve estar configurado em Settings → Pages → Source: GitHub Actions.
 
 ## Limitações da primeira versão
 
